@@ -1,0 +1,54 @@
+[network]
+chain_id = "beaver-dev-1"
+listen_addr = "0.0.0.0:26656"
+peers = []
+max_peers = 50
+block_time = 2
+max_block_size = 8388608
+validator_count = 21
+backup_validator_count = 100
+
+[consensus]
+consensus_type = "bft"
+min_validator_stake = 1000000
+block_timeout = 10
+max_block_time = 5
+finality_threshold = 14
+
+[database]
+data_dir = "./data"
+max_open_files = 1000
+cache_size = 1073741824
+write_buffer_size = 67108864
+
+[api]
+listen_addr = "0.0.0.0:8080"
+cors_origins = ["*"]
+max_request_size = 10485760
+rate_limit = 1000
+
+[metrics]
+enabled = true
+listen_addr = "0.0.0.0:9090"
+collection_interval = 15
+
+[bridge]
+enabled = true
+min_signatures = 15
+bridge_timeout = 3600
+max_transfer_amount = 1000000000
+supported_chains = ["ethereum", "binance", "polygon", "arbitrum", "optimism", "solana", "sui"]
+
+[governance]
+min_proposal_voting_power = 100000
+proposal_delay = 86400
+voting_period = 604800
+quorum_percentage = 40
+execution_delay = 86400
+
+[staking]
+min_stake_amount = 10000
+min_lock_period = 86400
+max_lock_period = 31536000
+reward_rate = 0.05
+commission_rate = 0.10 
